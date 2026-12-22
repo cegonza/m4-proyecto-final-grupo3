@@ -15,7 +15,7 @@
 * Destacar por qué la migración versionada conserva los registros previos sin recrear la base de datos.
 
 ## Bloque 3 · Demostración en vivo (1:35 – 3:35 | 2 min — Mónica y Julio)
-* **Diapositiva 4 → cambiar a navegador (`http://172.23.21.126:8001` o `http://127.0.0.1:8000`) y Swagger (`/docs`):**
+* **Diapositiva 4 → cambiar a navegador (`http://127.0.0.1:8000` o `http://<IP_PRIVADA_DOCKER>:8001`) y Swagger (`/docs`):**
   1. **Sin token (`401`):** Pulsar **Cargar** vacío → mostrar `HTTP 401` en rojo.
   2. **Como Admin (`HU-01` + `HU-03` + `HU-04`):** Ingresar token admin (enmascarado), mostrar tarjetas de resumen (`Total`, `Abiertas`, `Cerradas`, `Urgentes`), crear una incidencia `high` (ej. `"Caida enlace fibra"`), aplicar filtro combinado **`Prioridad: high` + `Estado: open` + búsqueda `"vpn"`** (`GET /tickets?priority=high&status=open&q=vpn`).
   3. **Regla de negocio y rechazo (`HU-02` + `HU-04`):** Ingresar una nota de resolución válida (`>= 5 car.`) y pulsar **Cerrar** → pasa a `closed` mostrando nota y `closed_at` UTC. En Swagger mostrar un rechazo real: **nota de 2 caracteres `"ok"` → `HTTP 422`** o **segundo cierre → `HTTP 409 Conflict`**.
