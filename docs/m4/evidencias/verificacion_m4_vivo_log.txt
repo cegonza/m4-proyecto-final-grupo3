@@ -1,0 +1,12 @@
+=== EVIDENCIA DE VERIFICACION EN VIVO M4 (HU-01 A HU-04) — LOG SANITIZADO ===
+Entorno: Contenedor Docker gestor-incidencias-m4 (python:3.12-slim / Ubuntu Linux) | Tokens y host redactados.
+
+[Health] GET /health -> HTTP 200 | {'status': 'ok'}
+[HU-01/HU-03] 5 incidencias creadas (high=2, normal=2, low=1)
+[HU-02/HU-04] PATCH /tickets/2/close con nota -> HTTP 200 | closed_at=2026-12-22T23:28:25Z
+[HU-02/Regresion] 2do PATCH /tickets/2/close -> HTTP 409 | {'detail': 'La incidencia ya está cerrada'}
+[HU-04/Negativo] PATCH close nota corta ('ok') -> HTTP 422
+[HU-03/Negativo] POST priority='urgente' -> HTTP 422 | GET status='pendiente' -> HTTP 422
+[HU-04/Filtro combinado] GET /tickets?priority=high&status=open&q=vpn -> HTTP 200 | coincidencias=1 (id=1)
+[HU-04/Resumen] GET /tickets/stats (reader) -> HTTP 200 | {'total': 5, 'open': 3, 'closed': 2, 'high': 2}
+[Seguridad] Sin token -> HTTP 401 | Reader POST -> HTTP 403 | registros intactos=5

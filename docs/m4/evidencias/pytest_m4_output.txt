@@ -1,0 +1,36 @@
+=== RESULTADO DE SUITE PYTEST COMPLETA M4 (22 PRUEBAS AUTOMATIZADAS) ===
+
+--- 1. VERIFICACION LOCAL WINDOWS (Python 3.13.7, pytest 9.0.2) ---
+$ python -m pytest -v
+collected 22 items
+tests/test_api.py::test_health PASSED                                    [  4%]
+tests/test_api.py::test_crud PASSED                                      [  9%]
+tests/test_api.py::test_validation PASSED                                [ 13%]
+tests/test_api.py::test_permissions PASSED                               [ 18%]
+tests/test_api.py::test_missing PASSED                                   [ 22%]
+tests/test_api.py::test_text_literal PASSED                              [ 27%]
+tests/test_api.py::test_t01_create_priority_high_and_default_normal PASSED [ 31%]
+tests/test_api.py::test_t02_invalid_priority_rejected_422 PASSED         [ 36%]
+tests/test_api.py::test_t03_filter_by_priority_returns_only_matches PASSED [ 40%]
+tests/test_api.py::test_t04_migration_v1_to_v2_preserves_data_and_is_idempotent PASSED [ 45%]
+tests/test_api.py::test_t05_reader_cannot_write_and_list_unchanged PASSED [ 50%]
+tests/test_api.py::test_t06_close_twice_returns_200_then_409 PASSED      [ 54%]
+tests/test_api.py::test_t07_update_priority_low_to_high_persists PASSED  [ 59%]
+tests/test_api.py::test_t08_frontend_contains_priority_controls_and_safe_dom PASSED [ 63%]
+tests/test_api.py::test_t09_access_without_token_returns_401 PASSED      [ 68%]
+tests/test_api.py::test_t10_close_with_resolution_note_and_timestamp PASSED [ 72%]
+tests/test_api.py::test_t11_close_with_invalid_note_or_extra_field_returns_422 PASSED [ 77%]
+tests/test_api.py::test_t12_combined_filters_status_priority_and_search PASSED [ 81%]
+tests/test_api.py::test_t13_invalid_status_filter_returns_422 PASSED     [ 86%]
+tests/test_api.py::test_t14_search_escapes_sql_wildcards_and_quotes PASSED [ 90%]
+tests/test_api.py::test_t15_stats_endpoint_counts_and_permissions PASSED [ 95%]
+tests/test_api.py::test_t16_migration_v2_to_v3_preserves_existing_tickets PASSED [100%]
+======================== 22 passed, 1 warning in 2.43s =========================
+
+--- 2. VERIFICACION LINUX DOCKER (Ubuntu Server · python:3.12-slim · pytest 9.0.2) ---
+$ docker run --rm -v "$(pwd):/src" -w /src python:3.12-slim sh -c "pip install --no-cache-dir -q -r requirements-dev.txt && python -m pytest -v"
+platform linux -- Python 3.12.16, pytest-9.0.2, pluggy-1.7.0 -- /usr/local/bin/python
+collected 22 items -> 22 passed, 1 warning in 1.23s
+$ docker build -t gestor-incidencias-m4 . -> Successfully tagged gestor-incidencias-m4:latest
+$ docker run -d --name gestor-incidencias-m4 -p <PRIVATE_VM_IP>:8001:8000 -e ADMIN_TOKEN=<REDACTED> -e READER_TOKEN=<REDACTED> -v tickets-data-m4:/data gestor-incidencias-m4
+$ curl -s http://<PRIVATE_VM_IP>:8001/health -> {"status":"ok"}
