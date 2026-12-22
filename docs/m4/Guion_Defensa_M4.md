@@ -1,6 +1,6 @@
 # Guion Cronometrado de Defensa (5 Minutos) — Proyecto Final M4 (Grupo N.º 3)
 
-**Integrantes:** Julio César González Benítes y Mónica Elvira González Zeballos (Grupo N.º 3)  
+**Integrantes:** Mónica Elvira González Zeballos y Julio César González Benítez (Grupo N.º 3)  
 **Presentación:** `docs/m4/M4_Defensa_Grupo3.pptx` / `.pdf` (7 diapositivas)  
 **Recomendación clave:** Ocultar tokens reales en pantalla (`type="password"`), tener abierto `/` en el navegador, `/docs` (Swagger) y una terminal lista para correr `python -m pytest -v` si el docente lo solicita.
 
@@ -26,7 +26,7 @@
 * Aclarar honestamente que las verificaciones CI se ejecutaron localmente y en contenedor `python:3.12-slim` (declarado como verificación local reproducible, no CI remota).
 
 ## Bloque 5 · Conclusión, aportes y limitaciones (4:30 – 5:00 | 30 s — Mónica)
-* **Diapositiva 7:** Resumir aportes concretos de cada integrante (Julio: migraciones `v2`/`v3`, API/servicio, suite `pytest` 22 pruebas y despliegue Docker; Mónica: interfaz web segura `textContent`, pruebas UI, matriz de pruebas, revisión de seguridad y documentación/presentación) y reconocer las limitaciones reales (tokens estáticos compartidos `RISK-01`, SQLite local, sin despliegue público).
+* **Diapositiva 7:** Resumir aportes concretos de cada integrante (Mónica: interfaz web segura `textContent`, pruebas UI, matriz de pruebas, revisión de seguridad y documentación/presentación; Julio: migraciones `v2`/`v3`, API/servicio, suite `pytest` 22 pruebas y despliegue Docker) y reconocer las limitaciones reales (tokens estáticos compartidos `RISK-01`, SQLite local, sin despliegue público).
 
 ---
 

@@ -1,6 +1,6 @@
 # Revisión de Código, Seguridad y Verificaciones — Módulo 3 (Grupo 3)
 
-**Integrantes:** Julio César González Benítes y Mónica Elvira González Zeballos (**Grupo N.º 3**)  
+**Integrantes:** Mónica Elvira González Zeballos y Julio César González Benítez (**Grupo N.º 3**)  
 **Repositorio:** `https://github.com/cegonza/grupo3-gestor-incidencias-isa`  
 **Rama revisada:** `feature/priority` → `main` | **Etiqueta:** `m3`
 
@@ -35,6 +35,6 @@
 * **Riesgo residual documentado con transparencia:** Ver `RISK-01` en [`docs/Plantilla_Defecto_o_Riesgo.md`](Plantilla_Defecto_o_Riesgo.md) respecto a tokens compartidos didácticos frente a evolución multiusuario en el Módulo 4.
 
 ## 4. Aprobación de Revisión (Grupo N.º 3)
-* **Implementación Backend / Migración / Pruebas / DevOps:** Julio César González Benítes
 * **Implementación Frontend / Validación UI `T08` / Matriz / Documentación:** Mónica Elvira González Zeballos
+* **Implementación Backend / Migración / Pruebas / DevOps:** Julio César González Benítez
 * **Resultado de revisión cruzada:** **Aprobado para integración en `main` y etiqueta `m3`** (sin defectos abiertos; `RISK-01` aceptado y mitigado para M3).

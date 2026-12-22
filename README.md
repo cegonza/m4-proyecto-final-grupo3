@@ -1,7 +1,7 @@
 # Gestor de Incidencias — Mesa de Ayuda (Proyecto Final Integrador M4 · Grupo 3)
 
 **FP-UNA · UNP — Diplomado en Ingeniería de Software Aplicada (Módulo 4)**  
-**Integrantes (Grupo N.º 3):** Julio César González Benítes y Mónica Elvira González Zeballos  
+**Integrantes (Grupo N.º 3):** Mónica Elvira González Zeballos y Julio César González Benítez  
 **Repositorio M4:** `https://github.com/cegonza/m4-proyecto-final-grupo3` *(hereda el historial base de M3 preservando intacto el repositorio anterior `grupo3-gestor-incidencias-isa`)*
 
 ---
@@ -29,8 +29,8 @@ Las mesas de ayuda pequeñas suelen registrar incidencias en planillas o mensaje
 
 ## 3. Autoría y Aportes Verificables (Grupo N.º 3)
 * **Código base reutilizado (cátedra FP-UNA · UNP, commit `8526b58`):** Estructura base FastAPI/SQLite/HTML/JS `v1` (`HU-01`, `HU-02`, 6 pruebas iniciales, plantillas CI y `Dockerfile`).
-* **Julio César González Benítes:** Migraciones versionadas `v2` (`b440363`) y `v3` (`2560cce`) en `db.py`, endpoints y servicios parametrizados `HU-03` (`e8ab0b6`) y `HU-04` (`0ab7f3a`), suite automatizada `pytest` (`T01–T16`, 22 pruebas en `c83cd54`), diagramas de arquitectura/datos y despliegue Docker en Ubuntu Linux (`Python 3.12`).
 * **Mónica Elvira González Zeballos:** Interfaz web segura `static/index.html` con `textContent`, selector, filtros combinados, tarjetas de métricas y nota de resolución (`a267deb`, `4f84929`), validación funcional UI (`T08`), `Matriz_Pruebas_M4.csv`, revisión de código/seguridad, `RISK-01`, informe técnico y presentación de defensa.
+* **Julio César González Benítez:** Migraciones versionadas `v2` (`b440363`) y `v3` (`2560cce`) en `db.py`, endpoints y servicios parametrizados `HU-03` (`e8ab0b6`) y `HU-04` (`0ab7f3a`), suite automatizada `pytest` (`T01–T16`, 22 pruebas en `c83cd54`), diagramas de arquitectura/datos y despliegue Docker en Ubuntu Linux (`Python 3.12`).
 
 ---
 

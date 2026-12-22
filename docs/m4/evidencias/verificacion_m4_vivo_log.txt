@@ -3,7 +3,7 @@ Entorno: Contenedor Docker gestor-incidencias-m4 (python:3.12-slim / Ubuntu Linu
 
 [Health] GET /health -> HTTP 200 | {'status': 'ok'}
 [HU-01/HU-03] 5 incidencias creadas (high=2, normal=2, low=1)
-[HU-02/HU-04] PATCH /tickets/2/close con nota -> HTTP 200 | closed_at=2026-12-22T23:28:25Z
+[HU-02/HU-04] PATCH /tickets/2/close con nota -> HTTP 200 | closed_at=2026-12-22T23:48:45Z
 [HU-02/Regresion] 2do PATCH /tickets/2/close -> HTTP 409 | {'detail': 'La incidencia ya está cerrada'}
 [HU-04/Negativo] PATCH close nota corta ('ok') -> HTTP 422
 [HU-03/Negativo] POST priority='urgente' -> HTTP 422 | GET status='pendiente' -> HTTP 422

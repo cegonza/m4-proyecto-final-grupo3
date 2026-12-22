@@ -1,6 +1,6 @@
 # Respuestas a las Preguntas de Comprensión — Módulo 3 (Grupo 3)
 
-**Integrantes:** Julio César González Benítes y Mónica Elvira González Zeballos (Grupo N.º 3)
+**Integrantes:** Mónica Elvira González Zeballos y Julio César González Benítez (Grupo N.º 3)
 
 ---
 
