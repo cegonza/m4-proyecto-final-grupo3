@@ -3,44 +3,52 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gestor de incidencias</title>
+  <title>Gestor de incidencias — Mesa de Ayuda (M4)</title>
   <style>
-    body { font: 16px system-ui, -apple-system, sans-serif; max-width: 780px; margin: 2.5rem auto; padding: 0 1rem; color: #17324d; background: #f8fafc; }
-    .card { background: #fff; border: 1px solid #dbe4ee; border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(15, 23, 42, .05); }
-    h1 { margin: 0 0 .25rem; }
-    .subtitle { margin: 0 0 1rem; color: #536575; font-size: .95rem; }
+    body { font: 15.5px system-ui, -apple-system, sans-serif; max-width: 880px; margin: 2rem auto; padding: 0 1rem; color: #17324d; background: #f1f5f9; }
+    .card { background: #fff; border: 1px solid #dbe4ee; border-radius: 10px; padding: 1.15rem 1.4rem; margin-bottom: 1rem; box-shadow: 0 1px 3px rgba(15, 23, 42, .05); }
+    h1 { margin: 0 0 .2rem; font-size: 1.55rem; }
+    .subtitle { margin: 0 0 1rem; color: #536575; font-size: .92rem; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-bottom: 1rem; }
+    .stat-box { background: #fff; border: 1px solid #dbe4ee; border-radius: 10px; padding: .8rem 1rem; text-align: center; }
+    .stat-val { font-size: 1.5rem; font-weight: 800; color: #17324d; }
+    .stat-lbl { font-size: .8rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+    .stat-high .stat-val { color: #b91c1c; }
     .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: flex-end; }
-    .field { display: flex; flex-direction: column; flex: 1; min-width: 180px; }
-    .field-sm { flex: 0 0 160px; min-width: 140px; }
-    label { font-size: .9rem; font-weight: 600; margin-bottom: .25rem; display: block; }
-    input, select, button { font: inherit; padding: .55rem .7rem; border-radius: 6px; border: 1px solid #b6c6d6; box-sizing: border-box; }
+    .field { display: flex; flex-direction: column; flex: 1; min-width: 170px; }
+    .field-sm { flex: 0 0 140px; min-width: 125px; }
+    label { font-size: .86rem; font-weight: 600; margin-bottom: .25rem; display: block; color: #334155; }
+    input, select, button { font: inherit; padding: .5rem .68rem; border-radius: 6px; border: 1px solid #b6c6d6; box-sizing: border-box; }
     button { cursor: pointer; background: #17324d; color: #fff; border-color: #17324d; font-weight: 600; }
     button.secondary { background: #fff; color: #17324d; }
     button:hover { opacity: .92; }
-    #message { min-height: 1.5rem; margin: .75rem 0; font-weight: 600; color: #0f4c5c; }
+    #message { min-height: 1.4rem; margin: 0 0 .75rem; font-weight: 600; color: #0f4c5c; }
     #message.error { color: #b91c1c; }
     ul { list-style: none; padding: 0; margin: 0; }
-    li { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .7rem .5rem; border-bottom: 1px solid #e2e8f0; }
+    li { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; padding: .75rem .4rem; border-bottom: 1px solid #e2e8f0; }
     li:last-child { border-bottom: none; }
     .empty { color: #64748b; font-style: italic; justify-content: center; }
-    .badge { display: inline-block; padding: .15rem .5rem; border-radius: 999px; font-size: .8rem; font-weight: 700; margin-left: .4rem; }
+    .badge { display: inline-block; padding: .12rem .5rem; border-radius: 999px; font-size: .78rem; font-weight: 700; margin-left: .4rem; }
     .prio-high { background: #fee2e2; color: #991b1b; }
     .prio-normal { background: #e0f2fe; color: #075985; }
     .prio-low { background: #ecfdf5; color: #065f46; }
-    .status-tag { font-size: .85rem; color: #475569; margin-left: .4rem; }
+    .status-open { background: #fef3c7; color: #92400e; }
+    .status-closed { background: #e2e8f0; color: #334155; }
+    .meta-note { margin-top: .3rem; font-size: .85rem; color: #475569; }
+    .note-bar { margin-top: .75rem; padding-top: .75rem; border-top: 1px dashed #cbd5e1; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Gestor de incidencias</h1>
-    <p class="subtitle">Laboratorio M3 · FP-UNA · UNP — Grupo 3</p>
+    <h1>Gestor de incidencias — Mesa de Ayuda</h1>
+    <p class="subtitle">Proyecto Final Integrador M4 · FP-UNA · UNP — Grupo 3 (Julio González y Mónica González)</p>
     <div class="row">
       <div class="field">
         <label for="token">Token de laboratorio (no se almacena)</label>
         <input id="token" type="password" autocomplete="off" placeholder="Ingresar token local">
       </div>
       <div class="field field-sm">
-        <label for="filterPriority">Filtrar por prioridad</label>
+        <label for="filterPriority">Prioridad</label>
         <select id="filterPriority">
           <option value="">Todos</option>
           <option value="high">high</option>
@@ -48,14 +56,33 @@
           <option value="low">low</option>
         </select>
       </div>
+      <div class="field field-sm">
+        <label for="filterStatus">Estado</label>
+        <select id="filterStatus">
+          <option value="">Todos</option>
+          <option value="open">open</option>
+          <option value="closed">closed</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="searchQuery">Buscar por título</label>
+        <input id="searchQuery" maxlength="120" placeholder="Ej. VPN, red, SSL">
+      </div>
       <button id="load" type="button">Cargar</button>
     </div>
+  </div>
+
+  <div class="stats" aria-label="Resumen de incidencias">
+    <div class="stat-box"><div id="statTotal" class="stat-val">-</div><div class="stat-lbl">Total</div></div>
+    <div class="stat-box"><div id="statOpen" class="stat-val">-</div><div class="stat-lbl">Abiertas</div></div>
+    <div class="stat-box"><div id="statClosed" class="stat-val">-</div><div class="stat-lbl">Cerradas</div></div>
+    <div class="stat-box stat-high"><div id="statHigh" class="stat-val">-</div><div class="stat-lbl">Urgentes (high)</div></div>
   </div>
 
   <div class="card">
     <form id="form" class="row">
       <div class="field">
-        <label for="title">Nueva incidencia</label>
+        <label for="title">Nueva incidencia (HU-01 / HU-03)</label>
         <input id="title" required minlength="3" maxlength="120" placeholder="Ej. Error de acceso a la red">
       </div>
       <div class="field field-sm">
@@ -68,6 +95,12 @@
       </div>
       <button type="submit">Crear</button>
     </form>
+    <div class="note-bar row">
+      <div class="field">
+        <label for="resolutionNote">Nota de resolución al cerrar (HU-04 — opcional, 5 a 240 caracteres)</label>
+        <input id="resolutionNote" maxlength="240" placeholder="Ej. Se reinició el servicio VPN y se confirmó conectividad con el usuario">
+      </div>
+    </div>
   </div>
 
   <div class="card">
@@ -85,21 +118,31 @@
           'Authorization': 'Bearer ' + $('token').value,
           'Content-Type': 'application/json'
         },
-        ...(data ? { body: JSON.stringify(data) } : {})
+        ...(data !== undefined ? { body: JSON.stringify(data) } : {})
       });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.status === 204 ? null : res.json();
     }
 
     function buildListPath() {
-      const selected = $('filterPriority').value;
-      if (!selected) return '/tickets';
-      const params = new URLSearchParams({ priority: selected });
-      return '/tickets?' + params.toString();
+      const params = new URLSearchParams();
+      const prio = $('filterPriority').value;
+      const st = $('filterStatus').value;
+      const q = $('searchQuery').value.trim();
+      if (prio) params.set('priority', prio);
+      if (st) params.set('status', st);
+      if (q) params.set('q', q);
+      const qs = params.toString();
+      return qs ? '/tickets?' + qs : '/tickets';
     }
 
     async function load() {
-      const tickets = await api(buildListPath());
+      const [tickets, stats] = await Promise.all([api(buildListPath()), api('/tickets/stats')]);
+      $('statTotal').textContent = stats.total;
+      $('statOpen').textContent = stats.open;
+      $('statClosed').textContent = stats.closed;
+      $('statHigh').textContent = stats.high;
+
       const list = $('list');
       list.replaceChildren();
 
@@ -115,19 +158,31 @@
         const li = document.createElement('li');
         const info = document.createElement('div');
 
+        const mainLine = document.createElement('div');
         const titleSpan = document.createElement('span');
         titleSpan.textContent = `#${t.id} ${t.title}`;
-        info.append(titleSpan);
+        mainLine.append(titleSpan);
 
         const prioBadge = document.createElement('span');
         prioBadge.className = `badge prio-${t.priority}`;
         prioBadge.textContent = t.priority;
-        info.append(prioBadge);
+        mainLine.append(prioBadge);
 
-        const statusSpan = document.createElement('span');
-        statusSpan.className = 'status-tag';
-        statusSpan.textContent = `(${t.status})`;
-        info.append(statusSpan);
+        const statusBadge = document.createElement('span');
+        statusBadge.className = `badge status-${t.status}`;
+        statusBadge.textContent = t.status;
+        mainLine.append(statusBadge);
+        info.append(mainLine);
+
+        if (t.resolution_note || t.closed_at) {
+          const noteDiv = document.createElement('div');
+          noteDiv.className = 'meta-note';
+          const parts = [];
+          if (t.resolution_note) parts.push(`Resolución: ${t.resolution_note}`);
+          if (t.closed_at) parts.push(`Cerrado: ${t.closed_at}`);
+          noteDiv.textContent = parts.join(' | ');
+          info.append(noteDiv);
+        }
 
         li.append(info);
 
@@ -137,7 +192,10 @@
           btn.className = 'secondary';
           btn.textContent = 'Cerrar';
           btn.onclick = () => run(async () => {
-            await api(`/tickets/${t.id}/close`, 'PATCH');
+            const noteVal = $('resolutionNote').value.trim();
+            const payload = noteVal ? { resolution_note: noteVal } : undefined;
+            await api(`/tickets/${t.id}/close`, 'PATCH', payload);
+            $('resolutionNote').value = '';
             await load();
           });
           li.append(btn);
@@ -161,6 +219,7 @@
 
     $('load').onclick = () => run(load);
     $('filterPriority').onchange = () => run(load);
+    $('filterStatus').onchange = () => run(load);
     $('form').onsubmit = e => {
       e.preventDefault();
       run(async () => {

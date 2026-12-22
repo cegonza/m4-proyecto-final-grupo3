@@ -4,7 +4,7 @@ import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Annotated, Literal
-from fastapi import FastAPI, Depends, HTTPException, Request, Response
+from fastapi import FastAPI, Depends, HTTPException, Request, Response, Body, Query
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.responses import JSONResponse, FileResponse
 from pydantic import BaseModel, StringConstraints, ConfigDict
@@ -19,21 +19,36 @@ async def lifespan(app):
     migrate()
     yield
 
-app = FastAPI(title="Gestor de incidencias", lifespan=lifespan)
+app = FastAPI(title="Gestor de incidencias — Mesa de Ayuda (M4 Grupo 3)", lifespan=lifespan)
 bearer = HTTPBearer(auto_error=False)
 
 Priority = Literal["low", "normal", "high"]
+Status = Literal["open", "closed"]
 
 class TicketIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     title: Annotated[str, StringConstraints(strip_whitespace=True, min_length=3, max_length=120)]
     priority: Priority = "normal"
 
+class TicketCloseIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    resolution_note: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=5, max_length=240)
+    ] | None = None
+
 class TicketOut(BaseModel):
     id: int
     title: str
-    status: Literal["open", "closed"]
+    status: Status
     priority: Priority
+    resolution_note: str | None = None
+    closed_at: str | None = None
+
+class TicketStatsOut(BaseModel):
+    total: int
+    open: int
+    closed: int
+    high: int
 
 def role(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)]):
     if credentials:
@@ -64,9 +79,17 @@ def home():
 def health():
     return {"status": "ok"}
 
+@app.get("/tickets/stats", response_model=TicketStatsOut, dependencies=[Depends(role)])
+def ticket_stats():
+    return service.get_stats()
+
 @app.get("/tickets", response_model=list[TicketOut], dependencies=[Depends(role)])
-def list_tickets(priority: Priority | None = None):
-    return service.list_tickets(priority)
+def list_tickets(
+    priority: Priority | None = None,
+    status: Status | None = None,
+    q: Annotated[str | None, Query(max_length=120)] = None,
+):
+    return service.list_tickets(priority=priority, status=status, q=q)
 
 @app.get("/tickets/{ticket_id}", response_model=TicketOut, dependencies=[Depends(role)])
 def get_ticket(ticket_id: int):
@@ -85,9 +108,10 @@ def update_ticket(ticket_id: int, data: TicketIn):
     return ticket
 
 @app.patch("/tickets/{ticket_id}/close", response_model=TicketOut, dependencies=[Depends(admin)])
-def close_ticket(ticket_id: int):
-    ticket = service.close_ticket(ticket_id)
-    log.info("ticket_closed id=%s", ticket_id)
+def close_ticket(ticket_id: int, data: TicketCloseIn | None = Body(default=None)):
+    note = data.resolution_note if data else None
+    ticket = service.close_ticket(ticket_id, resolution_note=note)
+    log.info("ticket_closed id=%s has_note=%s", ticket_id, bool(note))
     return ticket
 
 @app.delete("/tickets/{ticket_id}", status_code=204, dependencies=[Depends(admin)])
