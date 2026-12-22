@@ -26,3 +26,7 @@ def migrate():
             conn.execute("""ALTER TABLE tickets ADD COLUMN priority TEXT
                 NOT NULL DEFAULT 'normal' CHECK(priority IN ('low','normal','high'))""")
             conn.execute("INSERT INTO schema_version VALUES (2)")
+        if not conn.execute("SELECT 1 FROM schema_version WHERE version=3").fetchone():
+            conn.execute("ALTER TABLE tickets ADD COLUMN resolution_note TEXT")
+            conn.execute("ALTER TABLE tickets ADD COLUMN closed_at TEXT")
+            conn.execute("INSERT INTO schema_version VALUES (3)")
